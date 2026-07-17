@@ -1,0 +1,51 @@
+{
+  "profile": {
+    "name": "Srishti",
+    "fullName": "Srishti Mathur",
+    "age": 27
+  },
+  "splash": {
+    "title": "NETFLIX",
+    "clickToStart": "Start the birthday premiere",
+    "subtitle": "A lovingly over-produced streaming event for Srishti Mathur."
+  },
+  "profileSelect": {
+    "title": "Who's watching?",
+    "subtitle": "Choose the birthday profile and enter Season 27."
+  },
+  "navbar": {
+    "links": [
+      { "label": "Home", "to": "/browse" },
+      { "label": "Seasons", "to": "/show" },
+      { "label": "Episodes", "to": "/show" },
+      { "label": "Birthday Picks", "to": "/browse" },
+      { "label": "My List", "to": "/browse" }
+    ]
+  },
+  "heroBanner": {
+    "badge": "Limited Series",
+    "title": "SRISHTI",
+    "tagline": "27 years. 4 seasons. 1 unforgettable soul.",
+    "description": "From tiny sneakers to boss-lady heels, this critically acclaimed limited series follows the extraordinary life of Srishti Mathur - a girl who giggled through childhood, danced through her teens, conquered college, and is now crushing her twenty-somethings. Buckle up. Season 4 is her best yet.",
+    "matchPercentage": 98,
+    "year": 1998,
+    "maturityRating": "All Ages",
+    "seasons": 4,
+    "genres": ["Family", "Comedy", "Drama", "Feel-Good", "Adventure"],
+    "cast": ["Srishti Mathur", "Family & Friends", "Coffee", "Chaos"],
+    "playButtonText": "Play",
+    "infoButtonText": "More Info",
+    "addButtonText": "Add to List"
+  },
+  "footer": {
+    "mainText": "Made with lots of love for Srishti Mathur - Season 27 premieres now.",
+    "copyright": "A Sibling Production. All giggles reserved."
+  },
+  "rowTitles": {
+    "trending": "Trending Now",
+    "topRated": "Top Rated",
+    "comedy": "Comedy",
+    "drama": "Drama",
+    "adventure": "Adventure"
+  }
+}

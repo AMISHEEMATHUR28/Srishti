@@ -1,0 +1,1123 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Srishti Stream Admin</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        min-width: 320px;
+        background: #070707;
+        color: #fff;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background:
+          radial-gradient(circle at 16% 0%, rgba(229, 9, 20, 0.2), transparent 32rem),
+          linear-gradient(180deg, #101010 0%, #050505 100%);
+        font-family:
+          Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+          sans-serif;
+      }
+
+      button,
+      input,
+      textarea {
+        font: inherit;
+      }
+
+      button {
+        border: 0;
+        cursor: pointer;
+      }
+
+      .shell {
+        width: min(1400px, 100%);
+        margin: 0 auto;
+        padding: 24px clamp(14px, 3vw, 32px) 48px;
+      }
+
+      .hero {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 24px;
+        align-items: end;
+        padding: 28px 0 24px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      }
+
+      .eyebrow {
+        margin: 0 0 8px;
+        color: #e50914;
+        font-size: 0.78rem;
+        font-weight: 900;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+      }
+
+      h1 {
+        margin: 0;
+        color: #fff;
+        font-size: clamp(2.2rem, 6vw, 4.8rem);
+        font-weight: 950;
+        letter-spacing: -0.06em;
+        line-height: 0.9;
+      }
+
+      .hero p {
+        max-width: 760px;
+        margin: 14px 0 0;
+        color: rgba(255, 255, 255, 0.68);
+        line-height: 1.55;
+      }
+
+      .app-link {
+        display: inline-flex;
+        align-items: center;
+        min-height: 42px;
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        border-radius: 6px;
+        background: rgba(255, 255, 255, 0.08);
+        color: #fff;
+        padding: 10px 16px;
+        text-decoration: none;
+        font-weight: 800;
+        white-space: nowrap;
+      }
+
+      .tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 24px 0;
+      }
+
+      .tab {
+        min-height: 42px;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 6px;
+        background: rgba(255, 255, 255, 0.07);
+        color: rgba(255, 255, 255, 0.7);
+        padding: 10px 16px;
+        font-weight: 850;
+      }
+
+      .tab.active {
+        border-color: #e50914;
+        background: #e50914;
+        color: #fff;
+      }
+
+      .toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: 24px;
+      }
+
+      .btn {
+        min-height: 42px;
+        border-radius: 6px;
+        padding: 10px 16px;
+        color: #fff;
+        font-weight: 850;
+        transition:
+          transform 140ms ease,
+          opacity 160ms ease,
+          background 160ms ease;
+      }
+
+      .btn:hover {
+        opacity: 0.88;
+      }
+
+      .btn:active {
+        transform: scale(0.98);
+      }
+
+      .primary {
+        background: #e50914;
+      }
+
+      .secondary {
+        background: rgba(255, 255, 255, 0.12);
+      }
+
+      .danger {
+        background: #8f1218;
+      }
+
+      .status {
+        display: none;
+        margin-bottom: 18px;
+        border-radius: 8px;
+        padding: 14px 16px;
+        font-weight: 800;
+      }
+
+      .status.show {
+        display: block;
+      }
+
+      .status.success {
+        border: 1px solid rgba(70, 211, 105, 0.5);
+        background: rgba(70, 211, 105, 0.12);
+        color: #8df0a5;
+      }
+
+      .status.info {
+        border: 1px solid rgba(125, 180, 255, 0.48);
+        background: rgba(125, 180, 255, 0.12);
+        color: #a5c9ff;
+      }
+
+      .status.error {
+        border: 1px solid rgba(255, 87, 87, 0.48);
+        background: rgba(255, 87, 87, 0.12);
+        color: #ff9b9b;
+      }
+
+      .panel {
+        display: none;
+      }
+
+      .panel.active {
+        display: block;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr));
+        gap: 18px;
+      }
+
+      .card {
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.06);
+        box-shadow: 0 24px 80px rgba(0, 0, 0, 0.26);
+      }
+
+      .card-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 16px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      }
+
+      .card-title {
+        margin: 0;
+        color: #fff;
+        font-size: 1.05rem;
+        font-weight: 950;
+        letter-spacing: 0;
+        text-transform: capitalize;
+      }
+
+      .card-subtitle {
+        margin: 4px 0 0;
+        color: rgba(255, 255, 255, 0.52);
+        font-size: 0.82rem;
+      }
+
+      .card-body {
+        display: grid;
+        gap: 14px;
+        padding: 16px;
+      }
+
+      .field {
+        display: grid;
+        gap: 7px;
+      }
+
+      label {
+        color: rgba(255, 255, 255, 0.66);
+        font-size: 0.76rem;
+        font-weight: 950;
+        letter-spacing: 0.11em;
+        text-transform: uppercase;
+      }
+
+      input,
+      textarea {
+        width: 100%;
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        border-radius: 6px;
+        background: rgba(0, 0, 0, 0.32);
+        color: #fff;
+        padding: 11px 12px;
+        outline: none;
+      }
+
+      textarea {
+        min-height: 112px;
+        resize: vertical;
+        line-height: 1.45;
+      }
+
+      input:focus,
+      textarea:focus {
+        border-color: #e50914;
+        box-shadow: 0 0 0 3px rgba(229, 9, 20, 0.16);
+      }
+
+      .array-list {
+        display: grid;
+        gap: 10px;
+      }
+
+      .array-row {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 8px;
+        align-items: start;
+      }
+
+      .object-array-row {
+        display: grid;
+        gap: 10px;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 6px;
+        background: rgba(0, 0, 0, 0.18);
+        padding: 12px;
+      }
+
+      .object-array-row .array-row {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+      }
+
+      .small-btn {
+        min-height: 39px;
+        border-radius: 5px;
+        background: rgba(255, 255, 255, 0.12);
+        color: #fff;
+        padding: 8px 10px;
+        font-weight: 900;
+      }
+
+      .small-btn.danger {
+        background: #7d161b;
+      }
+
+      .preview {
+        display: grid;
+        overflow: hidden;
+        min-height: 130px;
+        place-items: center;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 6px;
+        background: rgba(0, 0, 0, 0.32);
+        color: rgba(255, 255, 255, 0.56);
+      }
+
+      .preview img {
+        width: 100%;
+        height: 170px;
+        object-fit: cover;
+      }
+
+      .json-box {
+        overflow: auto;
+        max-height: 68vh;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        border-radius: 8px;
+        background: rgba(0, 0, 0, 0.42);
+        padding: 16px;
+      }
+
+      pre {
+        margin: 0;
+        color: #8df0a5;
+        font-family: Consolas, Monaco, "Courier New", monospace;
+        font-size: 0.85rem;
+        line-height: 1.5;
+      }
+
+      .hint {
+        margin: 0 0 18px;
+        color: rgba(255, 255, 255, 0.58);
+        line-height: 1.55;
+      }
+
+      @media (max-width: 760px) {
+        .hero {
+          grid-template-columns: 1fr;
+        }
+
+        .app-link,
+        .tab,
+        .btn {
+          width: 100%;
+          justify-content: center;
+        }
+
+        .array-row,
+        .object-array-row .array-row {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="shell">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">Admin Dashboard</p>
+          <h1>Srishti Stream</h1>
+          <p>
+            Edit the app copy and image URLs stored in this browser. Save changes, then
+            refresh the main app to see the updated content.
+          </p>
+        </div>
+        <a class="app-link" href="/browse">Open App</a>
+      </header>
+
+      <nav class="tabs" aria-label="Admin sections">
+        <button class="tab active" type="button" data-tab="content">Content</button>
+        <button class="tab" type="button" data-tab="images">Images</button>
+        <button class="tab" type="button" data-tab="json">JSON View</button>
+      </nav>
+
+      <div class="toolbar">
+        <button class="btn primary" type="button" id="saveContent">Save Content</button>
+        <button class="btn primary" type="button" id="saveImages">Save Images</button>
+        <button class="btn secondary" type="button" id="saveAll">Save All</button>
+        <button class="btn secondary" type="button" id="exportJson">Copy JSON</button>
+        <button class="btn danger" type="button" id="resetContent">Reset Content</button>
+        <button class="btn danger" type="button" id="resetImages">Reset Images</button>
+      </div>
+
+      <div id="status" class="status" role="status"></div>
+
+      <section id="contentPanel" class="panel active">
+        <p class="hint">
+          These fields save to <strong>localStorage.contentConfig</strong>, which the React app
+          reads on load.
+        </p>
+        <div id="contentGrid" class="grid"></div>
+      </section>
+
+      <section id="imagesPanel" class="panel">
+        <p class="hint">
+          These fields save to <strong>localStorage.imageConfig</strong>. Use public image URLs
+          for reliable previews.
+        </p>
+        <div id="imagesGrid" class="grid"></div>
+      </section>
+
+      <section id="jsonPanel" class="panel">
+        <p class="hint">Current browser-stored admin data. This is useful for copying or debugging.</p>
+        <div class="json-box">
+          <pre id="jsonOutput"></pre>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      const defaultContent = {
+        profile: {
+          name: "Srishti",
+          fullName: "Srishti Mathur",
+          age: 27,
+        },
+        splash: {
+          title: "NETFLIX",
+          clickToStart: "Start the birthday premiere",
+          subtitle: "A lovingly over-produced streaming event for Srishti Mathur.",
+        },
+        profileSelect: {
+          title: "Who's watching?",
+          subtitle: "Choose the birthday profile and enter Season 27.",
+        },
+        navbar: {
+          links: [
+            { label: "Home", to: "/browse" },
+            { label: "Seasons", to: "/show" },
+            { label: "Episodes", to: "/show" },
+            { label: "Birthday Picks", to: "/browse" },
+            { label: "My List", to: "/browse" },
+          ],
+        },
+        heroBanner: {
+          badge: "Limited Series",
+          title: "SRISHTI",
+          tagline: "27 years. 4 seasons. 1 unforgettable soul.",
+          description:
+            "From tiny sneakers to boss-lady heels, this critically acclaimed limited series follows the extraordinary life of Srishti Mathur - a girl who giggled through childhood, danced through her teens, conquered college, and is now crushing her twenty-somethings. Buckle up. Season 4 is her best yet.",
+          matchPercentage: 98,
+          year: 1998,
+          maturityRating: "All Ages",
+          seasons: 4,
+          genres: ["Family", "Comedy", "Drama", "Feel-Good", "Adventure"],
+          cast: ["Srishti Mathur", "Family & Friends", "Coffee", "Chaos"],
+          playButtonText: "Play",
+          infoButtonText: "More Info",
+          addButtonText: "Add to List",
+        },
+        footer: {
+          mainText: "Made with lots of love for Srishti Mathur - Season 27 premieres now.",
+          copyright: "A Sibling Production. All giggles reserved.",
+        },
+        rowTitles: {
+          trending: "Trending Now",
+          topRated: "Top Rated",
+          comedy: "Comedy",
+          drama: "Drama",
+          adventure: "Adventure",
+        },
+      };
+
+      const defaultImages = {
+        profile: {
+          avatar:
+            "https://images.unsplash.com/photo-1534528741775-53994a69daeb?crop=entropy&cs=srgb&fm=jpg&w=400&h=400&fit=crop",
+        },
+        heroImages: [
+          "https://images.unsplash.com/photo-1502768040783-423da5fd5fa0?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NzV8MHwxfHNlYXJjaHwzfHxjaW5lbWF0aWMlMjB3b21hbnxlbnwwfHx8fDE3ODQyODYwNDd8MA&ixlib=rb-4.1.0&q=85",
+          "https://images.unsplash.com/photo-1611339641187-9da7660e05cd?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NzV8MHwxfHNlYXJjaHw0fHxjaW5lbWF0aWMlMjB3b21hbnxlbnwwfHx8fDE3ODQyODYwNDd8MA&ixlib=rb-4.1.0&q=85",
+          "https://images.unsplash.com/photo-1528543606781-2f6e6857f318?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2OTV8MHwxfHNlYXJjaHwyfHx0cmF2ZWwlMjBhZHZlbnR1cmV8ZW58MHx8fHwxNzg0Mjg2MDQ3fDA&ixlib=rb-4.1.0&q=85",
+          "https://images.unsplash.com/photo-1530789253388-582c481c54b0?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2OTV8MHwxfHNlYXJjaHw0fHx0cmF2ZWwlMjBhZHZlbnR1cmV8ZW58MHx8fHwxNzg0Mjg2MDQ3fDA&ixlib=rb-4.1.0&q=85",
+        ],
+        posters: [
+          "https://images.unsplash.com/photo-1534528741775-53994a69daeb?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NzV8MHwxfHNlYXJjaHwxfHxjaW5lbWF0aWMlMjB3b21hbnxlbnwwfHx8fDE3ODQyODYwNDd8MA&ixlib=rb-4.1.0&q=85",
+          "https://images.unsplash.com/photo-1609062757924-6c2d01b3b422?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NzV8MHwxfHNlYXJjaHwyfHxjaW5lbWF0aWMlMjB3b21hbiB8ZW58MHx8fHwxNzg0MjA0N3ww&ixlib=rb-4.1.0&q=85",
+          "https://images.unsplash.com/photo-1530103862676-de8c9debad1d?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzNTl8MHwxfHNlYXJjaHwyfHxiaXJ0aGRheSUyMGNlbGVicmF0aW9ufGVufDB8fHx8MTc4NDI4NjA0N3ww&ixlib=rb-4.1.0&q=85",
+          "https://images.unsplash.com/photo-1513151233558-d860c5398176?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzNTl8MHwxfHNlYXJjaHw0fHxiaXJ0aGRheSUyMGNlbGVicmF0aW9ufGVufDB8fHx8MTc4NDI4NjA0N3ww&ixlib=rb-4.1.0&q=85",
+          "https://images.unsplash.com/photo-1539635278303-d4002c07eae3?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2OTV8MHwxfHNlYXJjaHwzfHx0cmF2ZWwlMjBhZHZlbnR1cmV8ZW58MHx8fHwxNzg0Mjg2MDQ3fDA&ixlib=rb-4.1.0&q=85",
+          "https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2OTV8MHwxfHNlYXJjaHwxfHx0cmF2ZWwlMjBhZHZlbnR1cmV8ZW58MHx8fHwxNzg0Mjg2MDQ3fDA&ixlib=rb-4.1.0&q=85",
+          "https://images.unsplash.com/photo-1617194480887-249f4f9b6287?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NTJ8MHwxfHNlYXJjaHwyfHx3b21hbiUyMGxpZmVzdHlsZXxlbnwwfHx8fDE3ODQyODYwNTN8MA&ixlib=rb-4.1.0&q=85",
+          "https://images.unsplash.com/photo-1519419691348-3b3433c4c20e?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NTJ8MHwxfHNlYXJjaHwzfHx3b21hbiUyMGxpZmVzdHlsZXxlbnwwfHx8fDE3ODQyODYwNTN8MA&ixlib=rb-4.1.0&q=85",
+          "https://images.unsplash.com/photo-1622347196821-2e71f9a7ebfc?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NTJ8MHwxfHNlYXJjaHw0fHx3b21hbiUyMGxpZmVzdHlsZXxlbnwwfHx8fDE3ODQyODYwNTN8MA&ixlib=rb-4.1.0&q=85",
+          "https://images.unsplash.com/photo-1539343915366-4da26f7a1f2c?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NTJ8MHwxfHNlYXJjaHwxfHx3b21hbiUyMGxpZmVzdHlsZXxlbnwwfHx8fDE3ODQyODYwNTN8MA&ixlib=rb-4.1.0&q=85",
+          "https://images.unsplash.com/photo-1699730164892-d7c433524ff3?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2Nzd8MHwxfHNlYXJjaHw0fHxmcmllbmRzJTIwY2VsZWJyYXRpb258ZW58MHx8fHwxNzg0Mjg2MDUzfDA&ixlib=rb-4.1.0&q=85",
+          "https://images.unsplash.com/photo-1743044881358-f39c00fc962c?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxOTB8MHwxfHNlYXJjaHwyfHxjaXR5JTIwY29mZmVlfGVufDB8fHx8MTc4NDI4NjA1M3ww&ixlib=rb-4.1.0&q=85",
+        ],
+      };
+
+      let contentConfig = loadConfig("contentConfig", defaultContent);
+      let imageConfig = loadConfig("imageConfig", defaultImages);
+      let lastSavedContentSnapshot = serialize(contentConfig);
+      let lastSavedImageSnapshot = serialize(imageConfig);
+
+      function clone(value) {
+        return JSON.parse(JSON.stringify(value));
+      }
+
+      function isPlainObject(value) {
+        return Boolean(value) && typeof value === "object" && !Array.isArray(value);
+      }
+
+      function mergeWithDefaults(defaults, saved) {
+        if (Array.isArray(defaults)) {
+          if (!Array.isArray(saved)) return clone(defaults);
+          if (defaults.length === 0) return clone(saved);
+
+          const firstDefault = defaults[0];
+          const validItems = saved.filter((item) => {
+            if (Array.isArray(firstDefault)) return Array.isArray(item);
+            if (isPlainObject(firstDefault)) return isPlainObject(item);
+            return typeof item === typeof firstDefault;
+          });
+
+          if (validItems.length === 0) return clone(defaults);
+
+          if (isPlainObject(firstDefault) || Array.isArray(firstDefault)) {
+            return validItems.map((item) => mergeWithDefaults(firstDefault, item));
+          }
+
+          return clone(validItems);
+        }
+
+        if (isPlainObject(defaults)) {
+          const result = clone(defaults);
+          if (!isPlainObject(saved)) return result;
+
+          Object.entries(defaults).forEach(([key, defaultValue]) => {
+            result[key] = mergeWithDefaults(defaultValue, saved[key]);
+          });
+
+          return result;
+        }
+
+        return typeof saved === typeof defaults ? saved : defaults;
+      }
+
+      function loadConfig(key, fallback) {
+        const saved = localStorage.getItem(key);
+        if (!saved) return clone(fallback);
+
+        try {
+          return mergeWithDefaults(fallback, JSON.parse(saved));
+        } catch (error) {
+          console.warn(`Invalid ${key}; using defaults`, error);
+          return clone(fallback);
+        }
+      }
+
+      function serialize(value) {
+        return JSON.stringify(value);
+      }
+
+      function getByPath(source, path) {
+        return path.reduce((current, key) => current[key], source);
+      }
+
+      function setByPath(source, path, value) {
+        const lastKey = path[path.length - 1];
+        const parent = getByPath(source, path.slice(0, -1));
+        parent[lastKey] = value;
+      }
+
+      function parseFieldValue(input) {
+        if (input.dataset.type === "number") {
+          const parsed = Number(input.value);
+          return Number.isFinite(parsed) ? parsed : 0;
+        }
+
+        return input.value;
+      }
+
+      function createEl(tag, className, text) {
+        const element = document.createElement(tag);
+        if (className) element.className = className;
+        if (text !== undefined) element.textContent = text;
+        return element;
+      }
+
+      function makeField(labelText, value, path, options = {}) {
+        const wrapper = createEl("div", "field");
+        const label = createEl("label", "", labelText);
+        const isLong = options.long || String(value).length > 86;
+        const input = document.createElement(isLong ? "textarea" : "input");
+
+        if (!isLong) input.type = options.type || "text";
+        input.value = value;
+        input.dataset.path = JSON.stringify(path);
+        input.dataset.kind = options.kind || "content";
+        input.dataset.type = options.valueType || typeof value;
+        input.addEventListener("input", handleFieldInput);
+
+        wrapper.append(label, input);
+        return wrapper;
+      }
+
+      function handleFieldInput(event) {
+        const input = event.currentTarget;
+        const target = input.dataset.kind === "images" ? imageConfig : contentConfig;
+        setByPath(target, JSON.parse(input.dataset.path), parseFieldValue(input));
+        updateJsonView();
+      }
+
+      function renderContent() {
+        const grid = document.getElementById("contentGrid");
+        grid.innerHTML = "";
+
+        Object.entries(contentConfig).forEach(([sectionKey, sectionValue]) => {
+          const card = createEl("article", "card");
+          const header = createEl("div", "card-header");
+          const titleWrap = createEl("div");
+          const title = createEl("h2", "card-title", splitWords(sectionKey));
+          const subtitle = createEl("p", "card-subtitle", `contentConfig.${sectionKey}`);
+          const body = createEl("div", "card-body");
+
+          titleWrap.append(title, subtitle);
+          header.append(titleWrap);
+          card.append(header, body);
+
+          Object.entries(sectionValue).forEach(([key, value]) => {
+            body.append(renderContentValue(sectionKey, key, value));
+          });
+
+          grid.append(card);
+        });
+      }
+
+      function renderContentValue(sectionKey, key, value) {
+        const path = [sectionKey, key];
+
+        if (Array.isArray(value)) {
+          if (value.length === 0 || typeof value[0] === "string") {
+            return renderStringArray(splitWords(key), contentConfig, path, "content");
+          }
+
+          return renderObjectArray(splitWords(key), contentConfig, path);
+        }
+
+        if (typeof value === "number") {
+          return makeField(splitWords(key), value, path, {
+            type: "number",
+            valueType: "number",
+          });
+        }
+
+        return makeField(splitWords(key), value, path, {
+          long: key.toLowerCase().includes("description") || key.toLowerCase().includes("text"),
+        });
+      }
+
+      function renderStringArray(labelText, source, path, kind) {
+        const wrapper = createEl("div", "field");
+        const label = createEl("label", "", labelText);
+        const list = createEl("div", "array-list");
+        const values = getByPath(source, path);
+
+        values.forEach((item, index) => {
+          const row = createEl("div", "array-row");
+          const input = document.createElement("input");
+          const remove = createEl("button", "small-btn danger", "Remove");
+
+          input.type = "text";
+          input.value = item;
+          input.dataset.path = JSON.stringify([...path, index]);
+          input.dataset.kind = kind;
+          input.addEventListener("input", handleFieldInput);
+
+          remove.type = "button";
+          remove.addEventListener("click", () => {
+            getByPath(source, path).splice(index, 1);
+            renderAll();
+            showStatus(`Removed item from ${path.join(".")}`, "info");
+          });
+
+          row.append(input, remove);
+          list.append(row);
+        });
+
+        const add = createEl("button", "small-btn", "Add Item");
+        add.type = "button";
+        add.addEventListener("click", () => {
+          getByPath(source, path).push("");
+          renderAll();
+          showStatus(`Added item to ${path.join(".")}`, "info");
+        });
+
+        wrapper.append(label, list, add);
+        return wrapper;
+      }
+
+      function renderObjectArray(labelText, source, path) {
+        const wrapper = createEl("div", "field");
+        const label = createEl("label", "", labelText);
+        const list = createEl("div", "array-list");
+        const values = getByPath(source, path);
+
+        values.forEach((item, index) => {
+          const block = createEl("div", "object-array-row");
+          const row = createEl("div", "array-row");
+
+          Object.entries(item).forEach(([key, value]) => {
+            const input = document.createElement("input");
+            input.type = "text";
+            input.value = value;
+            input.placeholder = splitWords(key);
+            input.dataset.path = JSON.stringify([...path, index, key]);
+            input.dataset.kind = "content";
+            input.addEventListener("input", handleFieldInput);
+            row.append(input);
+          });
+
+          const remove = createEl("button", "small-btn danger", "Remove");
+          remove.type = "button";
+          remove.addEventListener("click", () => {
+            values.splice(index, 1);
+            renderAll();
+            showStatus(`Removed item from ${path.join(".")}`, "info");
+          });
+
+          row.append(remove);
+          block.append(row);
+          list.append(block);
+        });
+
+        const add = createEl("button", "small-btn", "Add Link");
+        add.type = "button";
+        add.addEventListener("click", () => {
+          values.push({ label: "New Link", to: "/browse" });
+          renderAll();
+          showStatus(`Added item to ${path.join(".")}`, "info");
+        });
+
+        wrapper.append(label, list, add);
+        return wrapper;
+      }
+
+      function renderImages() {
+        const grid = document.getElementById("imagesGrid");
+        grid.innerHTML = "";
+
+        const profileCard = createImageCard("Profile", "imageConfig.profile", [
+          makeImageField("Avatar URL", imageConfig.profile.avatar, ["profile", "avatar"]),
+        ]);
+
+        const heroCard = createImageCard("Hero Images", "imageConfig.heroImages", [
+          renderImageArray(["heroImages"]),
+        ]);
+
+        const posterCard = createImageCard("Poster Images", "imageConfig.posters", [
+          renderImageArray(["posters"]),
+        ]);
+
+        grid.append(profileCard, heroCard, posterCard);
+      }
+
+      function createImageCard(titleText, subtitleText, fields) {
+        const card = createEl("article", "card");
+        const header = createEl("div", "card-header");
+        const titleWrap = createEl("div");
+        const title = createEl("h2", "card-title", titleText);
+        const subtitle = createEl("p", "card-subtitle", subtitleText);
+        const body = createEl("div", "card-body");
+
+        titleWrap.append(title, subtitle);
+        header.append(titleWrap);
+        fields.forEach((field) => body.append(field));
+        card.append(header, body);
+        return card;
+      }
+
+      function makeImageField(labelText, value, path) {
+        const wrapper = makeField(labelText, value, path, { kind: "images", long: true });
+        const input = wrapper.querySelector("input, textarea");
+        const preview = makePreview(value);
+
+        input.addEventListener("input", (event) => {
+          preview.innerHTML = "";
+          preview.append(makePreviewImage(event.currentTarget.value));
+        });
+
+        wrapper.append(preview);
+        return wrapper;
+      }
+
+      function renderImageArray(path) {
+        const wrapper = createEl("div", "field");
+        const label = createEl("label", "", splitWords(path[0]));
+        const list = createEl("div", "array-list");
+        const values = getByPath(imageConfig, path);
+
+        values.forEach((item, index) => {
+          const rowWrap = createEl("div", "object-array-row");
+          const row = createEl("div", "array-row");
+          const input = document.createElement("input");
+          const remove = createEl("button", "small-btn danger", "Remove");
+
+          input.type = "text";
+          input.value = item;
+          input.dataset.path = JSON.stringify([...path, index]);
+          input.dataset.kind = "images";
+          input.addEventListener("input", (event) => {
+            handleFieldInput(event);
+            preview.innerHTML = "";
+            preview.append(makePreviewImage(event.currentTarget.value));
+          });
+
+          remove.type = "button";
+          remove.addEventListener("click", () => {
+            values.splice(index, 1);
+            renderAll();
+            showStatus(`Removed image from ${path.join(".")}`, "info");
+          });
+
+          const preview = makePreview(item);
+          row.append(input, remove);
+          rowWrap.append(row, preview);
+          list.append(rowWrap);
+        });
+
+        const add = createEl("button", "small-btn", "Add Image");
+        add.type = "button";
+        add.addEventListener("click", () => {
+          values.push("");
+          renderAll();
+          showStatus(`Added image to ${path.join(".")}`, "info");
+        });
+
+        wrapper.append(label, list, add);
+        return wrapper;
+      }
+
+      function makePreview(src) {
+        const preview = createEl("div", "preview");
+        preview.append(makePreviewImage(src));
+        return preview;
+      }
+
+      function makePreviewImage(src) {
+        if (!src) {
+          return document.createTextNode("No image URL yet");
+        }
+
+        const img = document.createElement("img");
+        img.src = src;
+        img.alt = "";
+        img.addEventListener("error", () => {
+          const parent = img.parentElement;
+          if (parent) parent.textContent = "Image failed to load";
+        });
+        return img;
+      }
+
+      function renderAll() {
+        renderContent();
+        renderImages();
+        updateJsonView();
+      }
+
+      function updateJsonView() {
+        document.getElementById("jsonOutput").textContent = JSON.stringify(
+          {
+            contentConfig,
+            imageConfig,
+          },
+          null,
+          2,
+        );
+      }
+
+      function saveContent(options = {}) {
+        const validation = validateContentConfig(contentConfig);
+        if (!validation.ok) {
+          showStatus(validation.message, "error");
+          return { ok: false, changed: false };
+        }
+
+        const nextSnapshot = serialize(contentConfig);
+        if (nextSnapshot === lastSavedContentSnapshot) {
+          if (!options.silent) showStatus("No content changes to save.", "info");
+          return { ok: true, changed: false };
+        }
+
+        localStorage.setItem("contentConfig", nextSnapshot);
+        lastSavedContentSnapshot = nextSnapshot;
+        notifyConfigChange("contentConfig");
+        if (!options.silent) {
+          showStatus("Content saved. Open app tabs will reload with the new copy.", "success");
+        }
+        updateJsonView();
+        return { ok: true, changed: true };
+      }
+
+      function saveImages(options = {}) {
+        const validation = validateImageConfig(imageConfig);
+        if (!validation.ok) {
+          showStatus(validation.message, "error");
+          return { ok: false, changed: false };
+        }
+
+        const nextSnapshot = serialize(imageConfig);
+        if (nextSnapshot === lastSavedImageSnapshot) {
+          if (!options.silent) showStatus("No image changes to save.", "info");
+          return { ok: true, changed: false };
+        }
+
+        localStorage.setItem("imageConfig", nextSnapshot);
+        lastSavedImageSnapshot = nextSnapshot;
+        notifyConfigChange("imageConfig");
+        if (!options.silent) {
+          showStatus("Images saved. Open app tabs will reload with the new images.", "success");
+        }
+        updateJsonView();
+        return { ok: true, changed: true };
+      }
+
+      function resetContent() {
+        if (!confirm("Reset content back to defaults?")) return;
+        localStorage.removeItem("contentConfig");
+        contentConfig = clone(defaultContent);
+        lastSavedContentSnapshot = serialize(contentConfig);
+        notifyConfigChange("contentConfig");
+        renderAll();
+        showStatus("Content reset to defaults. Open app tabs will reload.", "info");
+      }
+
+      function resetImages() {
+        if (!confirm("Reset images back to defaults?")) return;
+        localStorage.removeItem("imageConfig");
+        imageConfig = clone(defaultImages);
+        lastSavedImageSnapshot = serialize(imageConfig);
+        notifyConfigChange("imageConfig");
+        renderAll();
+        showStatus("Images reset to defaults. Open app tabs will reload.", "info");
+      }
+
+      function validateContentConfig(config) {
+        const requiredTextPaths = [
+          ["profile", "name"],
+          ["profile", "fullName"],
+          ["splash", "title"],
+          ["splash", "clickToStart"],
+          ["profileSelect", "title"],
+          ["heroBanner", "badge"],
+          ["heroBanner", "title"],
+          ["heroBanner", "tagline"],
+          ["heroBanner", "description"],
+          ["heroBanner", "maturityRating"],
+          ["heroBanner", "playButtonText"],
+          ["heroBanner", "infoButtonText"],
+          ["footer", "mainText"],
+          ["footer", "copyright"],
+        ];
+
+        for (const path of requiredTextPaths) {
+          const value = getByPath(config, path);
+          if (typeof value !== "string" || value.trim() === "") {
+            return {
+              ok: false,
+              message: `Content not saved. ${path.join(".")} cannot be empty.`,
+            };
+          }
+        }
+
+        const requiredNumberPaths = [
+          ["profile", "age"],
+          ["heroBanner", "matchPercentage"],
+          ["heroBanner", "year"],
+          ["heroBanner", "seasons"],
+        ];
+
+        for (const path of requiredNumberPaths) {
+          const value = getByPath(config, path);
+          if (!Number.isFinite(Number(value))) {
+            return {
+              ok: false,
+              message: `Content not saved. ${path.join(".")} must be a valid number.`,
+            };
+          }
+        }
+
+        if (!Array.isArray(config.navbar.links) || config.navbar.links.length === 0) {
+          return { ok: false, message: "Content not saved. Add at least one navbar link." };
+        }
+
+        for (const link of config.navbar.links) {
+          if (!link.label?.trim() || !link.to?.trim().startsWith("/")) {
+            return {
+              ok: false,
+              message: "Content not saved. Navbar links need a label and a route starting with /.",
+            };
+          }
+        }
+
+        return { ok: true };
+      }
+
+      function validateImageConfig(config) {
+        if (!isUsableImageUrl(config.profile.avatar)) {
+          return { ok: false, message: "Images not saved. Profile avatar URL is required." };
+        }
+
+        const imageGroups = [
+          ["heroImages", config.heroImages],
+          ["posters", config.posters],
+        ];
+
+        for (const [label, urls] of imageGroups) {
+          if (!Array.isArray(urls) || urls.length === 0) {
+            return { ok: false, message: `Images not saved. ${label} needs at least one image.` };
+          }
+
+          const badIndex = urls.findIndex((url) => !isUsableImageUrl(url));
+          if (badIndex !== -1) {
+            return {
+              ok: false,
+              message: `Images not saved. ${label} item ${badIndex + 1} needs a valid URL.`,
+            };
+          }
+        }
+
+        return { ok: true };
+      }
+
+      function isUsableImageUrl(value) {
+        if (typeof value !== "string" || value.trim() === "") return false;
+        const trimmed = value.trim();
+        return (
+          trimmed.startsWith("http://") ||
+          trimmed.startsWith("https://") ||
+          trimmed.startsWith("/") ||
+          trimmed.startsWith("data:image/")
+        );
+      }
+
+      function notifyConfigChange(key) {
+        if ("BroadcastChannel" in window) {
+          const channel = new BroadcastChannel("srishti-admin-config");
+          channel.postMessage({ key, at: Date.now() });
+          channel.close();
+        }
+      }
+
+      function copyJson() {
+        const text = document.getElementById("jsonOutput").textContent;
+        navigator.clipboard
+          .writeText(text)
+          .then(() => showStatus("JSON copied to clipboard.", "success"))
+          .catch(() => showStatus("Could not copy JSON in this browser.", "error"));
+      }
+
+      function showStatus(message, type) {
+        const status = document.getElementById("status");
+        status.className = `status show ${type}`;
+        status.textContent = message;
+        window.clearTimeout(showStatus.timer);
+        showStatus.timer = window.setTimeout(() => {
+          status.className = "status";
+          status.textContent = "";
+        }, 4200);
+      }
+
+      function switchTab(tabName) {
+        document.querySelectorAll(".tab").forEach((tab) => {
+          tab.classList.toggle("active", tab.dataset.tab === tabName);
+        });
+
+        document.querySelectorAll(".panel").forEach((panel) => {
+          panel.classList.toggle("active", panel.id === `${tabName}Panel`);
+        });
+
+        updateJsonView();
+      }
+
+      function splitWords(value) {
+        return value
+          .replace(/([a-z])([A-Z])/g, "$1 $2")
+          .replace(/[-_]/g, " ")
+          .replace(/\b\w/g, (letter) => letter.toUpperCase());
+      }
+
+      document.querySelectorAll(".tab").forEach((tab) => {
+        tab.addEventListener("click", () => switchTab(tab.dataset.tab));
+      });
+
+      document.getElementById("saveContent").addEventListener("click", saveContent);
+      document.getElementById("saveImages").addEventListener("click", saveImages);
+      document.getElementById("saveAll").addEventListener("click", () => {
+        const contentResult = saveContent({ silent: true });
+        const imageResult = saveImages({ silent: true });
+
+        if (!contentResult.ok || !imageResult.ok) return;
+
+        if (contentResult.changed || imageResult.changed) {
+          showStatus("Saved changes. Open app tabs will reload with the new data.", "success");
+        } else {
+          showStatus("No changes to save.", "info");
+        }
+      });
+      document.getElementById("resetContent").addEventListener("click", resetContent);
+      document.getElementById("resetImages").addEventListener("click", resetImages);
+      document.getElementById("exportJson").addEventListener("click", copyJson);
+
+      renderAll();
+      showStatus("Admin ready. Edit fields, save, then refresh the app.", "info");
+    </script>
+  </body>
+</html>
